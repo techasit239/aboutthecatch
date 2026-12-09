@@ -1,8 +1,9 @@
 // Cloudflare Workers (static assets): serve the built site/ folder.
-// Build first with: python3 build.py   (set as the Build command in Cloudflare → Settings → Build)
+// wrangler runs build.command before every deploy, so no Build command is needed in the dashboard.
 {
   "name": "aboutthecatch",
   "compatibility_date": "2026-12-01",
+  "build": { "command": "python3 build.py" },
   "assets": {
     "directory": "./site",
     "not_found_handling": "404-page",
