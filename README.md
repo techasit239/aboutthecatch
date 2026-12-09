@@ -14,9 +14,10 @@ python3 build.py
 python3 -m http.server -d site
 ```
 
-## Cloudflare Pages
-- Build command: `pip install -r requirements.txt && python3 build.py`
-- Build output directory: `site`
+## Cloudflare (Workers + static assets)
+- โปรเจกต์ถูกสร้างเป็น Worker · `wrangler.jsonc` บอกให้เสิร์ฟโฟลเดอร์ `site/`
+- Build command: `python3 build.py` (Cloudflare ติดตั้ง requirements.txt ให้เอง)
+- Deploy command: `npx wrangler deploy`
 - ตัวแปร (ไม่บังคับ): `SITE_URL=https://aboutthecatch.com` · `NEWSLETTER_URL=` (ลิงก์ฟอร์มจดหมายข่าว)
 
 ## ขั้นตอนเพิ่มบทความ

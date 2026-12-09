@@ -1,0 +1,11 @@
+// Cloudflare Workers (static assets): serve the built site/ folder.
+// Build first with: python3 build.py   (set as the Build command in Cloudflare → Settings → Build)
+{
+  "name": "aboutthecatch",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
