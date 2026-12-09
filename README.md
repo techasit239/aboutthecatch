@@ -16,7 +16,7 @@ python3 -m http.server -d site
 
 ## Cloudflare (Workers + static assets)
 - โปรเจกต์ถูกสร้างเป็น Worker · `wrangler.jsonc` บอกให้เสิร์ฟโฟลเดอร์ `site/`
-- Build command: `python3 build.py` (Cloudflare ติดตั้ง requirements.txt ให้เอง)
+- `wrangler.jsonc` สั่งรัน `python3 build.py` ก่อน deploy ทุกครั้ง (Cloudflare ติดตั้ง requirements.txt ให้เอง) ไม่ต้องตั้ง Build command ในแดชบอร์ด
 - Deploy command: `npx wrangler deploy`
 - ตัวแปร (ไม่บังคับ): `SITE_URL=https://aboutthecatch.com` · `NEWSLETTER_URL=` (ลิงก์ฟอร์มจดหมายข่าว)
 
