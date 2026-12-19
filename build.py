@@ -142,6 +142,9 @@ FALLACIES = [
     dict(id="fallacy-fallacy", th="เจอวิบัติแล้วสรุปว่าข้อสรุปผิด", en="Fallacy Fallacy", kind="กับดักของคนที่จับวิบัติเป็น",
          what="คิดว่าถ้าอีกฝ่ายใช้เหตุผลวิบัติ ข้อสรุปของเขาต้องผิดแน่ ๆ ความจริงคือแค่เหตุผลชุดนั้นยังรองรับข้อสรุปไม่ได้",
          ex="\"เขาใช้ ad hominem งั้นที่เขาพูดเรื่องระบบเอกสารก็ผิดหมด\"", ask="ข้อสรุปนี้มีเหตุผลอื่นที่ดีกว่ามารองรับได้ไหม?", link="ep1-ad-hominem.html"),
+    dict(id="straw-man", th="เถียงกับหุ่นฟาง", en="Straw Man", kind="ผิดทางจิตวิทยา / ไม่ตรงประเด็น",
+         what="บิด ย่อ หรือขยายคำพูดของอีกฝ่ายให้เป็นเวอร์ชันที่ล้มง่ายกว่า แล้วโจมตีเวอร์ชันนั้นเหมือนชนะข้อโต้แย้งตัวจริงแล้ว รวมถึงเลือกตีข้อที่อ่อนที่สุด (weak man) และสร้างคู่กรณีขึ้นมาเอง (hollow man)",
+         ex="\"แม่ ลดน้ำตาลในกาแฟหน่อยไหม\" — \"จะให้แม่ห้ามกินของอร่อยไปทั้งชีวิตเลยใช่ไหม\"", ask="ถ้าเจ้าของคำพูดได้ยินประโยคสรุปนี้ เขาจะพยักหน้าไหม?", link="ep2-straw-man.html"),
 ]
 
 
@@ -152,6 +155,8 @@ def build():
     shutil.copytree(ROOT / "src/fonts", OUT / "assets/fonts")
     shutil.copy(ROOT / "src/site.css", OUT / "assets/site.css")
     shutil.copy(ROOT / "src/thought.js", OUT / "assets/thought.js")
+    if (ROOT / "content/img").exists():
+        shutil.copytree(ROOT / "content/img", OUT / "img")  # article images: content/img/<section>/*.webp -> /img/...
     (OUT / "assets/favicon.svg").write_text(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("<svg ", '<svg style="background:#0B1B14" ', 1))
 
     arts = [load(p) for p in sorted((ROOT / "content").glob("*/*.md"))]
@@ -197,7 +202,7 @@ def build():
     body = f"""<div class="wrap s-nvn"><section class="intro" data-node><span class="tag">วิบัติในใจฉัน</span><h1>คลังวิบัติ</h1><p>รวมตรรกะวิบัติที่เราเล่าไปแล้ว แต่ละแบบมีตัวอย่างและคำถามเดียวที่ใช้จับได้ เราเพิ่มทุกครั้งที่มีตอนใหม่</p></section>
 <section data-node><label class="search" for="q"><span>ค้นหาในคลัง</span><input id="q" type="search" placeholder="เช่น โจมตีตัวคน, ad hominem" autocomplete="off"></label>
 <div class="fals">{items}</div><p id="none" class="empty" hidden>ยังไม่มีวิบัตินี้ในคลัง ลองคำอื่น หรือบอกเราว่าอยากให้เล่าเรื่องไหน</p>
-<p class="meta" style="margin-top:22px">ตอนถัดไปที่จะเพิ่ม: Straw Man — เถียงกับ "หุ่นฟาง" แทนสิ่งที่อีกฝ่ายพูดจริง</p></section></div>"""
+<p class="meta" style="margin-top:22px">ตอนถัดไปที่จะเพิ่ม: Slippery Slope — "ถ้ายอมเรื่องนี้ เดี๋ยวก็พังทั้งหมด"</p></section></div>"""
     write("nvn/fallacies.html", page(1, "คลังวิบัติ", "รวมตรรกะวิบัติพร้อมตัวอย่างภาษาไทยและคำถามที่ใช้จับได้ จากเพจวิบัติในใจฉัน", body, current="nvn/fallacies.html", mind="zigzag", path="nvn/fallacies.html"))
     urls.append("nvn/fallacies.html")
 
